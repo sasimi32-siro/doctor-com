@@ -2091,6 +2091,24 @@ html.qf-open .qf-fab{display:none}
 .qf-fabs{display:none}@media (min-width:1024px) and (max-width:1599px){.qf-fabs{display:flex;flex-direction:column;gap:14px;position:fixed;right:28px;bottom:28px;z-index:4500}.qf-fabs .qf-fab,.qf-fabs .qf-kk{position:static !important;display:flex;align-items:center;justify-content:center;width:68px !important;height:68px !important;padding:0 !important;border:0;border-radius:50% !important;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22) !important;transition:transform .2s}.qf-fabs .qf-fab:hover,.qf-fabs .qf-kk:hover{transform:translateY(-2px);filter:none}.qf-fabs .qf-fab::after{display:none}.qf-kk{background:#fee500;color:#191919}.qf-kk svg{width:30px;height:30px}.qf-fabs .qf-fab{background:#111 !important;color:#fff}.qf-fabs .qf-fab svg{width:28px !important;height:28px !important}html.qf-open .qf-fabs{display:none}}
 @media (min-width:1024px) and (max-width:1599px){.qf-fabs button{position:relative !important}.qf-fabs button::before{content:attr(data-tip);position:absolute;right:calc(100% + 14px);top:50%;transform:translate(6px,-50%);background:#111;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 16px rgba(0,0,0,.2)}.qf-fabs button::after{content:"" !important;display:block !important;position:absolute;right:calc(100% + 6px);top:50%;transform:translate(6px,-50%);border:8px solid transparent;border-left-color:#111;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;bottom:auto;left:auto;animation:none !important;width:0;height:0;border-radius:0}.qf-fabs button:hover::before,.qf-fabs button:hover::after{opacity:1;transform:translate(0,-50%)}}
 @media (min-width:1024px) and (max-width:1599px){.qf-fabs{right:16px !important;bottom:18px !important;gap:12px !important}.qf-kk{background:#ffcc00 !important}}
+
+/* 모바일 상단바 — 로고 + 전체 메뉴 (PC 상단바는 기존 유지) */
+@media (max-width:1023px){
+  .header{height:60px;padding:0 16px !important;gap:12px;background:#fff;border-bottom:1px solid #edf0f4 !important;justify-content:space-between}
+  .header .logo{order:0;flex:0 1 auto;min-width:0;margin:0 auto 0 0}
+  .header .logo-img{height:36px;width:auto;max-width:100%;object-fit:contain}
+  .header .hp{display:none !important}
+  .header .mham{order:1;flex:0 0 44px;width:44px !important;height:44px !important;margin:0 !important;border:0;border-radius:12px;background:transparent;-webkit-tap-highlight-color:transparent}
+  .header .mham span,.header .mham span::before,.header .mham span::after{width:23px !important;height:2px !important;border-radius:2px !important;background:#202733 !important}
+  .header .mham span::before{top:-7px !important}
+  .header .mham span::after{top:7px !important}
+  .header .mham:active{background:#f1f4f8}
+  .header .mham:focus-visible{outline:2px solid #1a6ae0;outline-offset:2px}
+  .mdr-p{left:auto;right:0;transform:translateX(100%);border-radius:18px 0 0 18px}
+  .mdr.on .mdr-p{transform:none}
+}
+@media (max-width:360px){.header{padding:0 12px !important}.header .logo-img{height:32px}}
+
 </style>
 <script>
 /* PC: 1920px 화면 기준으로 그린 걸 어떤 모니터든 같은 비율로 보이게 (4K·1080p 동일하게) */
@@ -2102,7 +2120,7 @@ html.qf-open .qf-fab{display:none}
 </head>
 <body>
   <header class="header">
-    <button type="button" class="mham" aria-label="전체 메뉴"><span></span></button><a class="logo" href="#"><img class="logo-img" src="img/21.webp" alt="닥터컴수리"></a>
+    <a class="logo" href="#"><img class="logo-img" src="img/21.webp" alt="닥터컴수리"></a><button type="button" class="mham" aria-label="전체 메뉴" aria-controls="mDrawer" aria-expanded="false"><span></span></button>
     <nav class="pc-nav" aria-label="서비스 메뉴"><a href="#svc" data-modal="컴퓨터 수리">컴퓨터 수리</a><a href="#svc" data-modal="데이터 복구">데이터 복구</a><a href="#svc" data-modal="노트북 수리">노트북 수리</a><a href="#svc" data-modal="Apple 제품 수리">Apple 제품 수리</a><a href="#svc" data-modal="업그레이드">업그레이드</a><a href="#svc" data-modal="인터넷/네트워크">인터넷/네트워크</a><a href="#svc" data-modal="랜섬웨어 복구">랜섬웨어 복구</a><a href="#svc" data-modal="유지보수">유지보수</a><a href="#svc" data-modal="컴퓨터 구입">컴퓨터 구입</a><a href="#price" class="pc-price">가격 안내</a></nav>
     <a class="pc-apply" href="#apply" data-modal="홈피문의"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="3" width="15" height="18" rx="1.500"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>홈피접수</a>
     <div class="hp">
@@ -2608,6 +2626,8 @@ document.querySelectorAll('.dt-cl').forEach(function(b){b.addEventListener('clic
 function op(){d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')});document.documentElement.style.overflow='hidden'}
 function cl(cb){d.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){d.hidden=true;cb&&cb()},280)}
 b.addEventListener('click',op);d.querySelector('.mdr-x').addEventListener('click',function(){cl()});
+new MutationObserver(function(){b.setAttribute('aria-expanded',String(d.classList.contains('on')))}).observe(d,{attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on')){cl();b.focus()}});
 d.addEventListener('click',function(e){if(e.target===d){cl();return}
   var s=e.target.closest('.mdr-l button');if(s){cl(function(){var t=[].slice.call(document.querySelectorAll('.tg .tc')).filter(function(x){return x.dataset.modal===s.dataset.svc})[0];t&&t.click()});return}
   var a=e.target.closest('[data-act]');if(!a)return;var act=a.dataset.act;
